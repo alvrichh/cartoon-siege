@@ -1108,4 +1108,10 @@
 .siege-root .sg-result .sg-line p{margin:4px 0;font-weight:700}
 .siege-root .sg-result .sg-line strong{display:block;margin-top:4px;color:#ffd23f;font-weight:900}
 @media (max-height:500px){.sg-result .sg-scene{min-height:0}.sg-result .sg-speaker{height:min(40vh,200px)}}
-
+/* The first battle's coach: a finger on what to press next, its word above it. */
+.sg-coach{position:fixed;z-index:60;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:min(250px,calc(100vw - 16px));pointer-events:none}
+.sg-coach[hidden]{display:none}
+.sg-coach p{margin:0;padding:8px 12px;border:3px solid #1b1b1b;border-radius:14px;background:#fff8ea;color:#1b1426;font:900 clamp(13px,2.2vw,16px)/1.25 system-ui,sans-serif;text-align:center;box-shadow:0 4px 0 #1b1b1b}
+.sg-coach span{font-size:clamp(44px,9vw,60px);line-height:1;translate:var(--hand,0px) 0;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 3px #000b);animation:sg-coach .8s ease-in-out infinite}
+@keyframes sg-coach{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.sg-coach span{animation:none}}
