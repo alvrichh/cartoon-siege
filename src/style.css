@@ -54,6 +54,8 @@ button{font:inherit;cursor:pointer;touch-action:manipulation}
 .cs-again{text-align:center;margin:36px 0 0}
 
 .cs-foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:20px 16px max(20px,env(safe-area-inset-bottom));border-top:1px solid #2d2142;color:var(--muted);font-size:13px;text-align:center}
+.cs-foot a,.cs-linkbtn{color:inherit;text-decoration:underline}
+.cs-linkbtn{appearance:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 
 /* The privacy page. */
 .cs-doc{max-width:760px;margin:0 auto;padding:88px 16px 48px}

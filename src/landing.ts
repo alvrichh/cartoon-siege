@@ -21,6 +21,7 @@ export const LANDING = {
     h3: 'Use powers when they charge, then bring down the enemy fortress.',
     h4: 'Win gold, upgrade your army and the next world opens.',
     privacy: 'Privacy',
+    adChoices: 'Ad choices',
     rights: 'All art, names and texts are original.',
   },
   es: {
@@ -44,6 +45,7 @@ export const LANDING = {
     h3: 'Usa los poderes cuando se carguen y derriba la fortaleza enemiga.',
     h4: 'Gana oro, mejora tu ejército y se abre el siguiente mundo.',
     privacy: 'Privacidad',
+    adChoices: 'Opciones de anuncios',
     rights: 'Todo el arte, los nombres y los textos son originales.',
   },
 } as const;

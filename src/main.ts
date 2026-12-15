@@ -67,10 +67,19 @@ function play() {
   );
 }
 
+/** Reopens Google's consent message (where one applies) so the visitor can change the advertising choice. */
+function adChoices() {
+  type Fc = { callbackQueue?: unknown[]; showRevocationMessage?: () => void };
+  const w = window as unknown as { googlefc?: Fc };
+  const fc = (w.googlefc = w.googlefc || {});
+  (fc.callbackQueue = fc.callbackQueue || []).push(() => fc.showRevocationMessage?.());
+}
+
 document.addEventListener('click', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play], [data-lang]');
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play], [data-lang], [data-ad-choices]');
   if (!el) return;
   if (el.dataset.lang) setLang(el.dataset.lang === 'es' ? 'es' : 'en');
+  else if ('adChoices' in el.dataset) adChoices();
   else play();
 });
 paintLanding();

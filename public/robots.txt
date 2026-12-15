@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cartoon-siege.onrender.com/sitemap.xml
