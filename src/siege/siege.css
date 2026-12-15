@@ -1108,10 +1108,11 @@
 .siege-root .sg-result .sg-line p{margin:4px 0;font-weight:700}
 .siege-root .sg-result .sg-line strong{display:block;margin-top:4px;color:#ffd23f;font-weight:900}
 @media (max-height:500px){.sg-result .sg-scene{min-height:0}.sg-result .sg-speaker{height:min(40vh,200px)}}
-/* The first battle's coach: a finger on what to press next, its word above it. */
-.sg-coach{position:fixed;z-index:60;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:min(250px,calc(100vw - 16px));pointer-events:none}
+/* The first battle's coach: a gold arrow bobbing over what to press next, its word above it. */
+.sg-coach{position:fixed;z-index:60;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:min(250px,calc(100vw - 16px));pointer-events:none}
 .sg-coach[hidden]{display:none}
 .sg-coach p{margin:0;padding:8px 12px;border:3px solid #1b1b1b;border-radius:14px;background:#fff8ea;color:#1b1426;font:900 clamp(13px,2.2vw,16px)/1.25 system-ui,sans-serif;text-align:center;box-shadow:0 4px 0 #1b1b1b}
-.sg-coach span{font-size:clamp(44px,9vw,60px);line-height:1;translate:var(--hand,0px) 0;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 3px #000b);animation:sg-coach .8s ease-in-out infinite}
-@keyframes sg-coach{50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.sg-coach span{animation:none}}
+.sg-coach i{display:block;width:clamp(34px,6vw,46px);aspect-ratio:24/28;translate:var(--hand,0px) 0;rotate:180deg;filter:drop-shadow(0 3px 3px #000a);animation:sg-coach .9s ease-in-out infinite;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M12 2 L4 12 H9 V26 H15 V12 H20 Z' fill='%23fcd34d' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")}
+@keyframes sg-coach{50%{transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.sg-coach i{animation:none}}
