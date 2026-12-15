@@ -27,6 +27,7 @@ function paintLanding() {
   document.documentElement.lang = lang;
   const words = LANDING[lang];
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => { const k = el.dataset.i18n as keyof typeof words; if (words[k]) el.textContent = words[k]; });
+  document.querySelectorAll<HTMLElement>('[data-i18n-label]').forEach((el) => { const k = el.dataset.i18nLabel as keyof typeof words; if (words[k]) el.setAttribute('aria-label', words[k]); });
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.title = words.title;
 }
@@ -75,12 +76,19 @@ function adChoices() {
   (fc.callbackQueue = fc.callbackQueue || []).push(() => fc.showRevocationMessage?.());
 }
 
+/** The landing's panels (how to play, the game): closed before the game opens, and by a click outside them. */
+const closePanels = () => document.querySelectorAll<HTMLDialogElement>('dialog.cs-panel[open]').forEach((d) => d.close());
+
 document.addEventListener('click', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play], [data-lang], [data-ad-choices]');
+  const target = e.target as HTMLElement;
+  if (target instanceof HTMLDialogElement) { target.close(); return; }
+  const el = target.closest<HTMLElement>('[data-play], [data-lang], [data-ad-choices], [data-open], [data-close]');
   if (!el) return;
   if (el.dataset.lang) setLang(el.dataset.lang === 'es' ? 'es' : 'en');
   else if ('adChoices' in el.dataset) adChoices();
-  else play();
+  else if (el.dataset.open) { closePanels(); (document.getElementById(el.dataset.open) as HTMLDialogElement | null)?.showModal(); }
+  else if ('close' in el.dataset) closePanels();
+  else { closePanels(); play(); }
 });
 paintLanding();
 if (new URLSearchParams(location.search).has('play')) play();
